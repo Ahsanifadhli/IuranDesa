@@ -1,0 +1,54 @@
+/* File: assets/css/style.css */
+
+:root {
+    --primary-color: #0d6efd; /* Warna biru standar Bootstrap */
+    --dark-color: #212529; /* Warna gelap standar Bootstrap */
+}
+
+body {
+    overflow-x: hidden; /* Mencegah scroll horizontal */
+}
+
+#wrapper {
+    display: flex;
+    transition: all 0.4s ease;
+}
+
+#sidebar-wrapper {
+    width: 250px; /* Lebar sidebar */
+    min-height: 100vh;
+    background-color: var(--dark-color);
+    /* Secara default di mobile, sembunyikan ke kiri */
+    margin-left: -250px; 
+    transition: margin 0.4s ease;
+}
+
+/* KETIKA WRAPPER DIBERI CLASS .toggled, MUNCULKAN SIDEBAR */
+#wrapper.toggled #sidebar-wrapper {
+    margin-left: 0;
+}
+
+#page-content-wrapper {
+    width: 100%;
+}
+
+/* ATURAN UNTUK LAYAR DESKTOP (lebar 768px atau lebih) */
+@media (min-width: 768px) {
+    #sidebar-wrapper {
+        margin-left: 0; /* Tampilkan sidebar secara default */
+    }
+
+    #page-content-wrapper {
+        width: calc(100% - 250px);
+        min-width: 0;
+    }
+    
+    /* Saat ditoggle di desktop, sembunyikan sidebar */
+    #wrapper.toggled #sidebar-wrapper {
+        margin-left: -250px;
+    }
+    
+    #wrapper.toggled #page-content-wrapper {
+        width: 100%;
+    }
+}

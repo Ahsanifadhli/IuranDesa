@@ -1,0 +1,71 @@
+/* ================================================================== */
+/* File: assets/css/dashboard_style.css                             */
+/* ================================================================== */
+
+body {
+    overflow-x: hidden; /* Mencegah scroll horizontal */
+    background-color: #f8f9fa; /* Warna latar belakang konten yang lembut */
+}
+
+#wrapper {
+    display: flex;
+    transition: all 0.3s ease-in-out;
+}
+
+#sidebar-wrapper {
+    width: 260px; /* Lebar sidebar */
+    min-height: 100vh;
+    background-color: #212529; /* Warna gelap standar */
+    margin-left: -260px; /* Sembunyikan di awal (mobile) */
+    transition: margin 0.3s ease-in-out;
+    flex-shrink: 0;
+}
+
+#wrapper.toggled #sidebar-wrapper {
+    margin-left: 0; /* Tampilkan saat ditoggle */
+}
+
+#page-content-wrapper {
+    width: 100%;
+}
+
+.sidebar-heading {
+    padding: 1.25rem 1.25rem;
+    font-size: 1.2rem;
+    font-weight: bold;
+    color: white;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.list-group-item-action {
+    background-color: #212529;
+    color: rgba(255, 255, 255, 0.7);
+    border: none;
+    padding: 1rem 1.25rem;
+    border-left: 3px solid transparent;
+}
+
+.list-group-item-action:hover,
+.list-group-item-action.active {
+    background-color: rgba(255, 255, 255, 0.1);
+    color: white;
+    border-left-color: #0d6efd; /* Warna biru primer Bootstrap */
+    text-decoration: none;
+}
+
+/* Tampilan untuk layar besar (Desktop) */
+@media (min-width: 992px) {
+    #sidebar-wrapper {
+        margin-left: 0;
+    }
+
+    #page-content-wrapper {
+        min-width: 0;
+        width: 100%;
+    }
+
+    /* Saat ditoggle di desktop, sembunyikan sidebar */
+    #wrapper.toggled #sidebar-wrapper {
+        margin-left: -260px;
+    }
+}

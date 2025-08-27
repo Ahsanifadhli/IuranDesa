@@ -1,0 +1,117 @@
+:root {
+    --primary-color: #4361ee;
+    --dark-color: #1a1a2e;
+}
+
+body {
+    overflow-x: hidden; /* Mencegah scroll horizontal */
+}
+
+#wrapper {
+    display: flex;
+    transition: all 0.3s ease;
+}
+
+#sidebar-wrapper {
+    width: 250px;
+    min-height: 100vh;
+    background-color: var(--dark-color);
+    margin-left: -250px; /* Sembunyikan sidebar di awal (mobile first) */
+    transition: margin 0.3s ease;
+}
+
+#wrapper.toggled #sidebar-wrapper {
+    margin-left: 0; /* Tampilkan sidebar saat class 'toggled' ditambahkan */
+}
+
+#page-content-wrapper {
+    width: 100%;
+}
+
+.sidebar-heading {
+    padding: 1.5rem 1.25rem;
+    font-size: 1.2rem;
+    font-weight: bold;
+    color: white;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.list-group-item {
+    background-color: var(--dark-color);
+    color: rgba(255, 255, 255, 0.7);
+    border: none;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    border-left: 3px solid transparent;
+    transition: all 0.2s;
+}
+
+.list-group-item:first-child {
+    border-top: none;
+}
+
+.list-group-item.active,
+.list-group-item:hover {
+    background-color: rgba(255, 255, 255, 0.1);
+    color: white;
+    border-left: 3px solid var(--primary-color);
+    text-decoration: none;
+}
+
+@media (min-width: 992px) {
+    #sidebar-wrapper {
+        margin-left: 0; /* Selalu tampilkan sidebar di layar besar */
+    }
+
+    #page-content-wrapper {
+        width: calc(100% - 250px); /* Konten mengisi sisa layar */
+    }
+
+    #wrapper.toggled #sidebar-wrapper {
+        margin-left: -250px; /* Sembunyikan sidebar saat ditoggle di layar besar */
+    }
+    
+    #wrapper.toggled #page-content-wrapper {
+        width: 100%; /* Konten mengisi layar penuh */
+    }
+}
+
+@media (max-width: 992px) {
+    .sidebar {
+        transform: translateX(-100%);
+        position: fixed;
+        top: 80px; /* Agar tidak menutupi header */
+        height: calc(100vh - 80px);
+        overflow-y: auto;
+        z-index: 999;
+    }
+
+    .sidebar.active {
+        transform: translateX(0);
+    }
+
+    .main-header {
+        left: 0;
+        padding: 1rem;
+    }
+
+    .main-content {
+        margin-left: 0;
+        padding: 1rem;
+    }
+
+    .profile-img {
+        width: 80px;
+        height: 80px;
+    }
+
+    .menu-item span {
+        font-size: 0.95rem;
+    }
+}
+
+.list-group-item {
+    /* ... properti lainnya yang sudah ada ... */
+    
+    /* Tambahkan baris ini untuk memberi jarak bawah 5px */
+    margin-bottom: 1px; 
+}
